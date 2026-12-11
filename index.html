@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tidywater · water chemistry models in R</title>
+  <meta name="description" content="tidywater is a free, open-source R package of published drinking water treatment models. Links to the code, the BC:OpenWTP dashboard, talks, games and the team.">
+  <meta property="og:title" content="tidywater · water chemistry models in R">
+  <meta property="og:description" content="Free, open-source drinking water treatment models you can chain together in R.">
+  <meta property="og:image" content="assets/tidywaterlogo.png">
+  <meta name="theme-color" content="#2B2785">
+  <link rel="icon" href="assets/tidywaterlogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ===================== Treatment-train navigation ===================== -->
+<header class="topbar">
+  <a class="brand" href="#home" data-tab="home">
+    <img src="assets/tidywaterlogo.png" alt="" width="34" height="38">
+    <span>tidywater</span>
+  </a>
+  <nav class="train" aria-label="Sections">
+    <div class="pipe" aria-hidden="true"><div class="flow"></div></div>
+    <a href="#home" data-tab="home"><small>intake</small>Home</a>
+    <a href="#models" data-tab="models"><small>treatment</small>Models</a>
+    <a href="#talks" data-tab="talks"><small>distribution</small>Talks</a>
+    <a href="#games" data-tab="games"><small>recreation</small>Games</a>
+    <a href="#contact" data-tab="contact"><small>tap</small>Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- =============================== HOME =============================== -->
+<section class="tab" id="tab-home" data-panel="home">
+
+  <div class="hero">
+    <div class="bubbles" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="card-hello" id="cardHello" hidden>
+        <span class="wave">👋</span> Hi! You found us from a business card. Here's everything in one place.
+      </div>
+      <img class="hero-logo" src="assets/tidywaterlogo.png" alt="tidywater hex logo" width="190" height="214">
+      <div class="hero-copy">
+        <h1>Drinking water treatment models,<br><span>chained together in R.</span></h1>
+        <p class="lede">tidywater is a free, open-source R package that puts published water chemistry and empirical
+          models into one standard format. Model a single jar test, or every day of a plant's history, with a few lines of code.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/BrownandCaldwell-Public/tidywater" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            Code on GitHub
+          </a>
+          <a class="btn" href="https://bit.ly/BCOpenWTP" target="_blank" rel="noopener">Try the dashboard</a>
+          <a class="btn ghost" href="https://libbymckenna.github.io/sidestreams/" target="_blank" rel="noopener">Read sidestreams</a>
+        </div>
+        <button class="install" type="button" data-copy='install.packages("tidywater")' aria-label="Copy install command">
+          <code><span class="prompt">&gt;</span> install.packages("tidywater")</code>
+          <span class="copy-label">copy</span>
+        </button>
+      </div>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,64 C240,120 480,8 720,48 C960,88 1200,24 1440,64 L1440,120 L0,120 Z"/>
+    </svg>
+  </div>
+
+  <!-- What is tidywater -->
+  <div class="wrap">
+    <div class="two-col what">
+      <div>
+        <p class="eyebrow">What is tidywater?</p>
+        <h2>Every model takes a water in and hands a water back.</h2>
+        <p>Each tidywater function is one treatment step: dose a coagulant, add chlorine, run a GAC bed, check corrosion.
+          They all speak the same language, a <code>water</code> object that carries pH, alkalinity, ions, organics and
+          disinfectant along with it. So you can snap steps together in any order, like pipe in a treatment train.</p>
+        <p>The models come from the literature: the U.S. EPA Water Treatment Plant Model, Edwards (1997), Benjamin,
+          Crittenden et al. (MWH), EPA's TELSS lead model, and more. Every source is cited in the docs.
+          Brown and Caldwell builds and maintains it; anyone can read, use, and contribute to the code.</p>
+        <p class="hint">Hover (or tap) a function in the code to jump to its model.</p>
+      </div>
+
+      <figure class="code-card" aria-label="Example tidywater code">
+        <div class="code-head"><span></span><span></span><span></span><em>treatment_train.R</em></div>
+<pre><code><span class="kw">library</span>(tidywater)
+
+<span class="fn" data-fn="define_water">define_water</span>(ph = <span class="num">7.8</span>, temp = <span class="num">20</span>, alk = <span class="num">90</span>,
+             ca = <span class="num">40</span>, mg = <span class="num">10</span>, na = <span class="num">20</span>, cl = <span class="num">30</span>,
+             so4 = <span class="num">40</span>, toc = <span class="num">3.5</span>, doc = <span class="num">3.2</span>,
+             uv254 = <span class="num">0.1</span>, br = <span class="num">50</span>) <span class="op">%&gt;%</span>
+  <span class="fn" data-fn="chemdose_ph">chemdose_ph</span>(alum = <span class="num">35</span>) <span class="op">%&gt;%</span>    <span class="cm"># pH + alkalinity</span>
+  <span class="fn" data-fn="chemdose_toc">chemdose_toc</span>(alum = <span class="num">35</span>) <span class="op">%&gt;%</span>   <span class="cm"># DOC 3.2 → 2.4</span>
+  <span class="fn" data-fn="chemdose_dbp">chemdose_dbp</span>(cl2 = <span class="num">3</span>, time = <span class="num">48</span>,
+               treatment = <span class="str">"coag"</span>) <span class="op">%&gt;%</span> <span class="cm"># TTHM ≈ 59 µg/L</span>
+  <span class="fn" data-fn="calculate_corrosion">calculate_corrosion</span>()       <span class="cm"># LSI, CCPP, …</span></code></pre>
+        <figcaption id="fnTip">Each line is one treatment step. Add <code>_df</code> to any function to run it on a whole data frame.</figcaption>
+      </figure>
+    </div>
+
+    <ul class="perks">
+      <li><b>Transparent.</b> Every equation is open to read, check and cite.</li>
+      <li><b>Scalable.</b> Thousands of scenarios or years of plant data, no copy-paste.</li>
+      <li><b>Modular.</b> Build your own treatment train in any order.</li>
+      <li><b>Free.</b> On CRAN, MIT / Apache licensed, open to contributions.</li>
+    </ul>
+  </div>
+
+  <!-- Repo -->
+  <div class="band">
+    <div class="wrap two-col reverse">
+      <a class="browser" href="https://github.com/BrownandCaldwell-Public/tidywater" target="_blank" rel="noopener" aria-label="Open the tidywater GitHub repository">
+        <div class="browser-bar"><span></span><span></span><span></span><em>github.com/BrownandCaldwell-Public/tidywater</em></div>
+        <img src="assets/repo.jpg" alt="Screenshot of the tidywater repository on GitHub" loading="lazy" width="1440" height="900">
+      </a>
+      <div>
+        <p class="eyebrow">Peek under the hood</p>
+        <h2>The code is public.</h2>
+        <p>The package, its tests, vignettes and the full model reference list live on GitHub. Open an issue if a number
+          looks wrong, or send a pull request with a model you'd like to see.</p>
+        <ul class="linklist">
+          <li><a href="https://github.com/BrownandCaldwell-Public/tidywater" target="_blank" rel="noopener">Repository <span>BrownandCaldwell-Public/tidywater</span></a></li>
+          <li><a href="https://brownandcaldwell-public.github.io/tidywater/" target="_blank" rel="noopener">Function docs &amp; vignettes <span>pkgdown site</span></a></li>
+          <li><a href="https://cran.r-project.org/package=tidywater" target="_blank" rel="noopener">CRAN page <span>install.packages("tidywater")</span></a></li>
+          <li><a href="https://github.com/BrownandCaldwell-Public/tidywater/wiki/References" target="_blank" rel="noopener">Model references <span>full citation list</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <p class="eyebrow">No code? No problem.</p>
+        <h2>BC:OpenWTP dashboard</h2>
+        <p>The same models, in a point-and-click web app. Enter your water quality (or upload a spreadsheet), pick chemicals,
+          and step through coagulation, PAC, ozone, disinfection, corrosion and costs. It's built for quick, one-off scenarios
+          and learning. For bigger analyses, reach for the R package.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://bit.ly/BCOpenWTP" target="_blank" rel="noopener">Open the dashboard ↗</a>
+          <button class="btn" type="button" id="loadLive">Run it right here</button>
+        </div>
+        <p class="fineprint">For learning and screening only, not for operating a treatment plant. Check results with a drinking water professional.</p>
+      </div>
+      <div class="browser live" id="dashFrame">
+        <div class="browser-bar"><span></span><span></span><span></span><em>BC:OpenWTP</em></div>
+        <a class="dash-preview" href="https://bit.ly/BCOpenWTP" target="_blank" rel="noopener">
+          <img src="assets/dash-clean.jpg" alt="Screenshot of the BC:OpenWTP dashboard showing water quality inputs and an ion balance chart" loading="lazy" width="800" height="500">
+          <span class="play">▶ Live preview</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidestreams -->
+  <div class="band alt">
+    <div class="wrap two-col reverse">
+      <a class="browser" href="https://libbymckenna.github.io/sidestreams/" target="_blank" rel="noopener" aria-label="Open the sidestreams blog">
+        <div class="browser-bar"><span></span><span></span><span></span><em>libbymckenna.github.io/sidestreams</em></div>
+        <img src="assets/sidestreams.jpg" alt="Screenshot of the sidestreams blog home page" loading="lazy" width="1440" height="900">
+      </a>
+      <div>
+        <p class="eyebrow">The blog</p>
+        <h2>sidestreams</h2>
+        <p>Tips and stories about using tidywater: helper functions for big data sets, a chemical-dosing personality quiz,
+          and how to tell if your water is haunted (by challenging organics).</p>
+        <a class="btn primary" href="https://libbymckenna.github.io/sidestreams/" target="_blank" rel="noopener">Read the posts ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap next">
+    <a href="#models" data-tab="models" class="next-card"><small>Next stop</small>See all the models →</a>
+    <a href="#games" data-tab="games" class="next-card"><small>Or take a break</small>Play a tidywater game →</a>
+  </div>
+</section>
+
+<!-- ============================== MODELS ============================== -->
+<section class="tab" id="tab-models" data-panel="models" hidden>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Treatment</p>
+      <h1>The models</h1>
+      <p class="lede">Every model, where it comes from, and how tidywater uses it. All of them read and write the same
+        <code>water</code> object, and each has a <code>_df</code> twin for data frames.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="chips" id="groupChips" role="group" aria-label="Filter by process"></div>
+      <label class="search">
+        <span class="sr">Search models</span>
+        <input id="modelSearch" type="search" placeholder="Search: bromate, Edwards, lead…">
+      </label>
+    </div>
+    <div class="model-grid" id="modelGrid"></div>
+    <p class="empty" id="modelEmpty" hidden>No models match. Try another word?</p>
+    <p class="fineprint center">Full citations: <a href="https://github.com/BrownandCaldwell-Public/tidywater/wiki/References" target="_blank" rel="noopener">tidywater reference list</a>.
+      Models have different accuracy and valid ranges; check the function docs before relying on a result.</p>
+  </div>
+</section>
+
+<!-- ============================== TALKS =============================== -->
+<section class="tab" id="tab-talks" data-panel="talks" hidden>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Distribution</p>
+      <h1>Talks &amp; presentations</h1>
+      <p class="lede">Where we've talked about tidywater and BC:OpenWTP modeling: conferences, meetups, and workshops.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="chips" id="talkChips" role="group" aria-label="Filter by speaker"></div>
+      <p class="count" id="talkCount"></p>
+    </div>
+    <div id="timeline" class="timeline"></div>
+    <p class="fineprint center">Want us to present to your utility or section? <a href="#contact" data-tab="contact">Get in touch.</a></p>
+  </div>
+</section>
+
+<!-- ============================== GAMES =============================== -->
+<section class="tab" id="tab-games" data-panel="games" hidden>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Recreation</p>
+      <h1>Games</h1>
+      <p class="lede">Learning water chemistry doesn't have to feel like homework. Two games, one from each of us, both powered by tidywater.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="games" id="gameGrid"></div>
+  </div>
+</section>
+
+<!-- ============================= CONTACT ============================== -->
+<section class="tab" id="tab-contact" data-panel="contact" hidden>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Tap</p>
+      <h1>Say hi</h1>
+      <p class="lede">Questions about a model, an idea for a new one, or want a demo for your team? Email either of us.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="people">
+      <article class="person">
+        <div class="hex"><img src="assets/sierra-sq.jpg" alt="Sierra Johnson" width="400" height="400"></div>
+        <h2>Sierra Johnson</h2>
+        <p class="role">tidywater maintainer · BC:OpenWTP lead</p>
+        <a class="email" href="mailto:sjohnson2@brwncald.com">sjohnson2@brwncald.com</a>
+        <p class="also">Also: <a href="https://github.com/sierrajohnson" target="_blank" rel="noopener">GitHub</a> · <a href="https://sierrajohnson.github.io/tidywater-game/" target="_blank" rel="noopener">tidywater game</a></p>
+      </article>
+      <article class="person">
+        <div class="hex"><img src="assets/libby-sq.jpg" alt="Libby McKenna" width="400" height="400"></div>
+        <h2>Libby McKenna</h2>
+        <p class="role">tidywater author · web apps &amp; dashboards</p>
+        <a class="email" href="mailto:lmckenna@brwncald.com">lmckenna@brwncald.com</a>
+        <p class="also">Also: <a href="https://github.com/libbymckenna" target="_blank" rel="noopener">GitHub</a> · <a href="https://libbymckenna.github.io/sidestreams/" target="_blank" rel="noopener">sidestreams</a></p>
+      </article>
+    </div>
+
+    <div class="two-col crew">
+      <div>
+        <p class="eyebrow">The crew</p>
+        <h2>Built by a team of water nerds</h2>
+        <p>tidywater authors: Sierra Johnson, Libby McKenna, Riley Mulhern and Chris Corwin. Contributors: Rachel Merrifield,
+          Mayuri Namasivayam, Phoebe Chen, Jiaming Yuan, Atticus Fretz, Bengu Kilinc and Hania Zanib.
+          Funded by <a href="https://brownandcaldwell.com" target="_blank" rel="noopener">Brown and Caldwell</a>.</p>
+        <p>Found a bug? <a href="https://github.com/BrownandCaldwell-Public/tidywater/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
+      </div>
+      <figure class="cookie">
+        <img src="assets/cookies1.jpg" alt="Hexagon sugar cookies iced to look like the tidywater logo" loading="lazy" width="900" height="1195">
+        <figcaption>Yes, we made tidywater cookies.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><img src="assets/tidywaterlogo.png" alt="" width="22" height="25"> tidywater is free and open source (MIT / Apache 2.0), maintained by volunteers at Brown and Caldwell and provided without warranty.
+      Models are for learning and screening; always have a drinking water professional review results before applying them to a real system.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
