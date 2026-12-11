@@ -217,6 +217,22 @@
     if (innerWidth > 900) { e.preventDefault(); $("#loadLive").click(); }
   });
 
+  /* ------------------------- current CRAN version --------------------------- */
+  // The HTML already says 0.11.0; this keeps it current after future releases.
+  // cran.r-universe.dev mirrors CRAN and allows cross-site requests.
+  fetch("https://cran.r-universe.dev/api/packages/tidywater")
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((p) => {
+      if (!p.Version) return;
+      $$("[data-cran-version]").forEach((el) => (el.textContent = p.Version));
+      const d = new Date(String(p["Date/Publication"] || "").replace(" UTC", "Z").replace(" ", "T"));
+      if (!isNaN(d)) {
+        const txt = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+        $$("[data-cran-date]").forEach((el) => (el.textContent = txt));
+      }
+    })
+    .catch(() => {});
+
   /* --------------------------------- start --------------------------------- */
   show(location.hash.slice(1));
 })();

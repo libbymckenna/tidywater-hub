@@ -19,6 +19,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Keep the hidden attribute working even on elements styled with display:flex/grid */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -137,6 +139,19 @@ p { margin: 0 0 1em; }
 .install .prompt { color: var(--green); margin-right: 6px; }
 .install .copy-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; color: var(--sky); }
 .install:hover { border-color: var(--sky); }
+
+.cran-pill {
+  display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0 0; vertical-align: middle;
+  padding: 4px 12px 4px 4px; border-radius: 999px; text-decoration: none;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18);
+  color: #fff; font-weight: 800; font-size: .9rem;
+}
+.cran-pill:hover { color: #fff; border-color: var(--sky); }
+.cran-tag { background: var(--green); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: .72rem; letter-spacing: .1em; }
+.cran-date { color: #b8c0ef; font-weight: 600; font-size: .82rem; }
+@media (min-width: 641px) { .cran-pill { margin-left: 10px; } }
+.version-note { color: #d6dcff; font-size: .95rem; margin: 0; }
+.version-note b { color: var(--sky); }
 
 .hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(50px, 8vw, 110px); fill: var(--paper); z-index: 1; }
 
